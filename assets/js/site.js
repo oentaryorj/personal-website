@@ -1,6 +1,5 @@
-/* Page behaviour: reveal on entry, the discipline tabs, the footer year.
-   No scroll handlers and no animation loops live here. The only moving canvas is
-   the market map (models.js), and it draws only while you scroll through it. */
+/* Page behaviour: reveal on entry, the narrow-window menu, the discipline tabs, the footer year.
+   No scroll handlers and no animation loops live here. */
 (() => {
   "use strict";
   const root = document.documentElement;
@@ -8,23 +7,33 @@
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
   // Hidden only once this script is running, so a failure leaves the content visible.
-  root.classList.add("reveal");
-  // Where the browser can run scroll-driven animations, entries are declared in CSS and need no observer.
+  root.classList.add("js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sd = !reduceMotion && window.CSS && CSS.supports("animation-timeline: view()");
-  if (sd) root.classList.add("sd");
-  const seen = new IntersectionObserver((entries, io) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      e.target.classList.add("in");
-    }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.01 });
-  if (!sd) $$("[data-stagger]").forEach(parent => {
-    const step = Number(parent.dataset.stagger) || 60;
-    [...parent.children].forEach((child, i) => { child.style.transitionDelay = `${Math.min(i, 5) * step}ms`; seen.observe(child); });
-  });
-  if (!sd) $$("[data-in]").forEach(el => { if (!el.hasAttribute("data-stagger")) seen.observe(el); else el.classList.add("in"); });
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    root.classList.add("reveal");
+    const seen = new IntersectionObserver((entries, io) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        e.target.classList.add("in");
+      }
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    $$("[data-stagger]").forEach(parent => {
+      const step = Number(parent.dataset.stagger) || 60;
+      [...parent.children].forEach((child, i) => { child.style.transitionDelay = `${Math.min(i, 5) * step}ms`; seen.observe(child); });
+    });
+    $$("[data-in]").forEach(el => { if (!el.hasAttribute("data-stagger")) seen.observe(el); else el.classList.add("in"); });
+  }
+
+  // menu for narrow windows: the section links drop down under the bar
+  const nav = $(".nav"), menu = $(".nav__menu");
+  if (nav && menu) {
+    const setOpen = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); menu.setAttribute("aria-label", open ? "Close menu" : "Menu"); };
+    menu.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    $$(".nav__links a", nav).forEach(a => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); menu.focus(); } });
+    window.matchMedia("(min-width: 861px)").addEventListener("change", e => { if (e.matches) setOpen(false); });
+  }
 
   // discipline tabs
   const tabRoot = $("#craftIndex");
