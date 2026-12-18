@@ -8,14 +8,14 @@ Dependency-free static site: semantic HTML, hand-written CSS, vanilla JavaScript
 
 ## Design
 
-A calm product-page system for phone and desktop:
+Quiet and cinematic: one true-black ground, one blue accent (a blue-to-cyan gradient only on the hero word and the main button), one typeface (Geist), mono for labels. Every section of the original content is kept.
 
-- Full-bleed tiles alternate white, light gray and black, so rhythm comes from surfaces rather than borders. Light tiles follow the system light or dark appearance; the hero, the market map, research and contact stay dark
-- One accent blue for every interactive element and key figure; system type (SF on Apple devices, Geist elsewhere) in two weights, 400 and 600. All text meets WCAG AA contrast, figures noted in `style.css`
-- A translucent full-width nav bar with a menu button below 861px; borderless cards with no hover state, since they are not links
-- The portrait (`assets/img/richard-cutout.webp`) stands on the black hero over a still neural halo; the neural lattice (`assets/img/contact-neural.webp`) glows behind the closing section
-- One signature piece: a still dot-matrix map of Asia (`assets/js/models.js`) with the four live DBS markets lit and Indonesia (earlier work) marked quietly
-- Motion is a short fade and rise on entry, driven by IntersectionObserver and added only once the script runs, so content is never hidden if it fails. No scroll handlers, no animation loops. Respects reduced motion, reduced transparency and increased contrast; no horizontal overflow from 320px to 1920px
+- Hero: 640 points (canvas 2D, no library) scatter in the dark and settle into a sphere around the portrait as the pinned hero scrolls; the loop runs only while the hero is on screen
+- Approach: a pinned scene of four shots (outlined numeral, big line, proof), advanced by scroll; stacked on short or narrow screens and under reduced motion
+- Five industries: rows whose rules draw in; the dot-matrix market map (`models.js`) with four live DBS markets and Indonesia marked as earlier work
+- About: the text lights up top to bottom as it crosses the reading line
+- Career: a hairline spine fills as you read, with the years as an axis and a node per role; then honours, research, areas of practice and contact
+- A static vignette and fine grain give the grade. Entry reveals are short (0.5s rise and fade). One passive scroll listener (rAF) drives everything; no per-frame work off screen. Honours reduced motion and increased contrast; no horizontal overflow from 320px up. Content shows if the script never runs
 
 ## Structure
 
@@ -23,7 +23,7 @@ A calm product-page system for phone and desktop:
 index.html
 assets/
   css/style.css    # the whole design
-  js/site.js       # reveal on entry, menu, discipline tabs, footer year
+  js/site.js       # quiet AI-agent graph scrubbed by scroll in the approach scene, hero points, pinned scene, spine, lit text, reveals, menu
   js/models.js     # the market map, drawn once
 .github/workflows/deploy.yml
 ```
