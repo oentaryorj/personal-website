@@ -1,6 +1,6 @@
 # Richard Oentaryo: Personal Website
 
-Source for [oentaryorj.github.io/personal-website](https://oentaryorj.github.io/personal-website/), a personal site for Richard Oentaryo, Ph.D., AI/ML leader.
+Source for [oentaryorj.github.io/personal-website](https://oentaryorj.github.io/personal-website/), the personal site of Richard Oentaryo, Ph.D., forward deployed data science lead.
 
 ## Stack
 
@@ -8,14 +8,15 @@ Dependency-free static site: semantic HTML, hand-written CSS, vanilla JavaScript
 
 ## Design
 
-Quiet and cinematic: one true-black ground, one blue accent (a blue-to-cyan gradient only on the hero word and the main button), one typeface (Geist), mono for labels. Every section of the original content is kept.
+Black and grey tiles (white and light grey in light mode, following the system setting) with one blue accent. Geist for text, system mono for labels. Type scale of 12, 14, 17, 21, 28, 44 and 56px and up, two weights (400 and 600). Sections are full-bleed tiles with 12px between them.
 
-- Hero: 640 points (canvas 2D, no library) scatter in the dark and settle into a sphere around the portrait as the pinned hero scrolls; the loop runs only while the hero is on screen
-- Approach: a pinned scene of four shots (outlined numeral, big line, proof), advanced by scroll; stacked on short or narrow screens and under reduced motion
-- Industries: rows whose rules draw in; the dot-matrix market map (`models.js`) with four live DBS markets and Indonesia marked as earlier work
-- About: the text lights up top to bottom as it crosses the reading line
-- Career: a hairline spine fills as you read, with the years as an axis and a node per role; then honours, research, areas of practice and contact
-- A static vignette and fine grain give the grade. Entry reveals are short (0.5s rise and fade). One passive scroll listener (rAF) drives everything; no per-frame work off screen. Honours reduced motion and increased contrast; no horizontal overflow from 320px up. Content shows if the script never runs
+- Hero: CV-style header with the portrait and four facts at a glance
+- Approach, industries, markets: how the work is done, where it has run, and a dot-matrix map of the markets (`models.js`)
+- Experience: a timeline whose blue line fills as you read
+- Research: themes and selected publications ranked by citations (OpenAlex)
+- Contact: an attention-matrix background that scans row by row, only while on screen
+
+Honours reduced motion, light and dark mode, and 44px touch targets on mobile. No horizontal overflow from 320px up. Content shows even if the script never runs.
 
 ## Structure
 
@@ -23,8 +24,9 @@ Quiet and cinematic: one true-black ground, one blue accent (a blue-to-cyan grad
 index.html
 assets/
   css/style.css    # the whole design
-  js/site.js       # quiet AI-agent graph scrubbed by scroll in the approach scene, hero points, pinned scene, spine, lit text, reveals, menu
+  js/site.js       # timeline progress, entry reveals, mobile menu, contact scan, footer year
   js/models.js     # the market map, drawn once
+  fonts/ img/ files/
 .github/workflows/deploy.yml
 ```
 
@@ -38,8 +40,8 @@ Then open http://localhost:8080.
 
 ## Deployment
 
-Pushing to `master` triggers `.github/workflows/deploy.yml`, which publishes the repo root to GitHub Pages (source set to **GitHub Actions**).
+Pushing to `master` runs `.github/workflows/deploy.yml`, which copies `index.html` and `assets/` to GitHub Pages (source set to **GitHub Actions**).
 
 ## Content
 
-Profile details are sourced from publicly available profiles (LinkedIn, Google Scholar, ResearchGate, GitHub). Update `index.html` directly: there is no CMS or data layer.
+Profile details come from public profiles (LinkedIn, Google Scholar, ResearchGate, GitHub). Edit `index.html` directly: there is no CMS or data layer.
