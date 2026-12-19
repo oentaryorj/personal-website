@@ -586,3 +586,13 @@ main > .sec:nth-of-type(even) { --t: #0f0f10; }
 }
 @media print { main > .sec { background: none !important; box-shadow: none !important; clip-path: none !important; margin-bottom: 0; } }
 html { overflow-x: clip; }
+
+/* ---- Fonts and colour: two weights (400/600), flat accent, balanced headings, tabular figures ---- */
+.stop h4, .theme h3, .case h3, .hero__role, .scale__career b { font-weight: 600; }
+.btn--main { background: var(--accent); }
+@media (prefers-color-scheme: light) { .btn--main { background: #0071e3; color: #fff; } }
+.contact .btn--main { background: #2997ff; color: #00182e; }
+h1, h2, h3, .h2, .sub, .lead { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.stat, .stats dd, .scale__num, .pubs .cite, .yr, .glance dd { font-variant-numeric: tabular-nums; }
+body { font-synthesis: none; text-rendering: optimizeLegibility; }
