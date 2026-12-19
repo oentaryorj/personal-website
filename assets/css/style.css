@@ -272,7 +272,7 @@ code { font: .9em var(--mono); }
 body { line-height: 1.5; letter-spacing: -.011em; }
 .sec, .scene { border-top: 0; }
 .sec { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
-main > .sec:nth-of-type(even) { background: var(--tile); box-shadow: 0 0 0 100vmax var(--tile); clip-path: inset(0 -100vmax); }
+main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vmax var(--tile); clip-path: inset(0 -100vmax); }
 
 .bar { height: 48px; padding-block: 0; background: rgba(0,0,0,.92); border-bottom: 1px solid rgba(255,255,255,.08); font: 400 .8125rem/1 var(--sans); }
 .bar__name { font-weight: 600; }
@@ -396,7 +396,7 @@ main > .sec:nth-of-type(even) { background: var(--tile); box-shadow: 0 0 0 100vm
   .js .lit { background: linear-gradient(180deg, var(--ink) calc(var(--w) * 120% - 20%), rgba(0,0,0,.2) calc(var(--w) * 120%)); -webkit-background-clip: text; background-clip: text; }
   .scale { --accent: #0066cc; --ink-soft: #6e6e73; --glow: #1d1d1f; --canvas: #f5f5f7; }
   .case, .scene__net { background: var(--tile); }
-  main > .sec:nth-of-type(even) .case, main > .sec:nth-of-type(even) .scene__net { background: #fff; }
+  main > .sec:nth-of-type(odd) .case, main > .sec:nth-of-type(odd) .scene__net { background: #fff; }
   .contact, .contact + .foot, .foot { color-scheme: dark; }
   .contact { --bg: #000; --ink: #f5f5f7; --body: #d2d2d7; --soft: #a1a1a6; --line: rgba(255,255,255,.14); --accent: #2997ff; --grad: linear-gradient(100deg, #5ac8fa, #2997ff); color: var(--ink); background: #000; }
   .contact .btn--main { color: #00182e; }
@@ -438,7 +438,7 @@ main > .sec:nth-of-type(even) { background: var(--tile); box-shadow: 0 0 0 100vm
   .hero__face::before { background: radial-gradient(closest-side, rgba(80,170,255,.46), rgba(41,151,255,.16) 45%, rgba(41,151,255,0) 100%); }
   .bar { background: #000; }
   .case, .scene__net, .figs, .group { background: var(--card); }
-  main > .sec:nth-of-type(even) .case, main > .sec:nth-of-type(even) .group { background: var(--card); }
+  main > .sec:nth-of-type(odd) .case, main > .sec:nth-of-type(odd) .group { background: var(--card); }
 }
 .h2 .mute { background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
 
