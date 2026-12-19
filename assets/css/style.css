@@ -10,13 +10,13 @@
 :root {
   color-scheme: dark;
   --bg: #000;
-  --ink: #ebe9e4;        /* 15.6:1 on bg */
-  --body: #c4c2bc;       /* 10.9:1 */
-  --soft: #9a9892;       /* 6.7:1 */
-  --line: rgba(235,233,228,.16);
+  --ink: #f5f5f7;        /* 18:1 on bg */
+  --body: #d2d2d7;       /* 14:1 */
+  --soft: #a1a1a6;       /* 7.9:1 */
+  --line: rgba(255,255,255,.14);
   --accent: #2997ff;     /* blue, 7:1 on black (Apple link blue on dark) */
-  --c2: #5ac8fa; --c3: #2997ff;
-  --grad: linear-gradient(100deg, #5ac8fa, #2997ff);
+  --c2: #2997ff; --c3: #2997ff;
+  --grad: linear-gradient(#2997ff, #2997ff);
   --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --pad: clamp(1.25rem, 5vw, 3rem);
@@ -34,7 +34,7 @@ main { position: relative; max-width: 74rem; margin: 0 auto; padding: 0 var(--pa
 h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .skip { position: fixed; left: .75rem; top: -4rem; z-index: 60; background: var(--ink); color: var(--bg); padding: .5rem .9rem; border-radius: 6px; }
 .skip:focus { top: .75rem; }
 .tag, .stats dt, .ledger .yr, .groups h3, .foot, .markets, .scale__unit { font: 400 .75rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -60,7 +60,7 @@ code { font: .9em var(--mono); }
 .hero__foot { grid-column: 1 / -1; grid-row: 2; }
 .hero h1 { margin: 1.3rem 0 1.5rem; font: 300 clamp(2.7rem, 7vw, 6.4rem)/1 var(--sans); letter-spacing: -.035em; }
 .hero__sub { max-width: 34rem; color: var(--body); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
-.hero__face { grid-column: 2; grid-row: 1; width: clamp(11rem, 24vw, 19rem); aspect-ratio: 760 / 884; border-radius: 1rem; background: linear-gradient(160deg, #181a1e, #08090a); border: 1px solid var(--line); overflow: hidden; }
+.hero__face { grid-column: 2; grid-row: 1; width: clamp(11rem, 24vw, 19rem); aspect-ratio: 760 / 884; border-radius: 1rem; background: linear-gradient(160deg, #1d1d1f, #000); border: 1px solid var(--line); overflow: hidden; }
 .hero__face img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero__in, .hero__face, .hero__foot { position: relative; z-index: 1; }
 .stats dt { color: var(--soft); }
@@ -105,7 +105,7 @@ code { font: .9em var(--mono); }
 .ind h3 { font: 300 clamp(1.7rem, 3.6vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; }
 .ind p { color: var(--soft); }
 /* -------------------------------------------------------------- scale --- */
-.scale { --accent: #38d6ff; --ink-soft: #9a9892; --glow: #ebe9e4; --canvas: #000; }
+.scale { --accent: #2997ff; --ink-soft: #a1a1a6; --glow: #f5f5f7; --canvas: #000; }
 .scale__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
 .scale__figure { display: flex; flex-direction: column; margin: 2rem 0 1.6rem; }
 .scale__num { font: 300 clamp(3.6rem, 8vw, 7rem)/1 var(--sans); letter-spacing: -.05em; color: var(--c2); background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -181,7 +181,7 @@ code { font: .9em var(--mono); }
 .groups h3 { color: var(--accent); margin-bottom: 1rem; }
 .groups .group:nth-child(2) h3 { color: var(--c2); }
 .groups .group:nth-child(3) h3 { color: var(--c3); }
-.groups .group:nth-child(4) h3 { color: #7fb2ff; }
+.groups .group:nth-child(4) h3 { color: var(--accent); }
 .group li { color: var(--body); padding: .3rem 0; line-height: 1.45; }
 .group small { color: var(--soft); font-size: .8rem; margin-left: .3rem; }
 .group .inline { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -296,10 +296,10 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
 /* portrait: no particles. A soft blue glow and one thin ring; a highlight sweeps round it once. */
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .hero__face { position: relative; overflow: visible; background: none; border: 0; }
-.hero__face img { border-radius: inherit; background: #0b0c0e; }
+.hero__face img { border-radius: inherit; background: #000; }
 .hero__face::before { content: ""; position: absolute; inset: -22%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(41,151,255,.26), rgba(41,151,255,0) 70%); }
 .hero__face::after { content: ""; position: absolute; inset: -6px; border-radius: calc(1.4rem + 6px); padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--a), rgba(255,255,255,.14) 0 100%), conic-gradient(from var(--a), transparent 0 62%, #5ac8fa 85%, #fff 100%);
+  background: conic-gradient(from var(--a), rgba(255,255,255,.14) 0 100%), conic-gradient(from var(--a), transparent 0 62%, #2997ff 85%, #fff 100%);
   background-blend-mode: normal; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 @media (prefers-reduced-motion: no-preference) {
   .hero__face::before { animation: glow 5s ease-in-out infinite alternate; }
@@ -313,7 +313,7 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
 @media (max-height: 780px) {
   .hero__face { width: 7rem; }
 }
-.hero__face::before { inset: -70%; background: radial-gradient(closest-side, rgba(41,151,255,.34), rgba(41,151,255,.12) 45%, rgba(41,151,255,0) 100%); }
+.hero__face::before { inset: -70%; background: radial-gradient(closest-side, rgba(41,151,255,.26), rgba(41,151,255,.09) 45%, rgba(41,151,255,0) 100%); }
 .hero__face { width: clamp(10rem, 17vw, 16rem); }
 .hero { row-gap: 1rem; padding-top: 4.6rem; }
 .hero__in { margin-top: 1.2rem; }
@@ -361,7 +361,7 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
   .hero__face::after { background: conic-gradient(from var(--a), rgba(0,0,0,.12) 0 100%), conic-gradient(from var(--a), transparent 0 62%, #0a84ff 85%, #1d1d1f 100%); }
   .scale { --accent: #0066cc; --ink-soft: #6e6e73; --glow: #1d1d1f; --canvas: #f5f5f7; }
   .contact, .contact + .foot, .foot { color-scheme: dark; }
-  .contact { --bg: #000; --ink: #f5f5f7; --body: #d2d2d7; --soft: #a1a1a6; --line: rgba(255,255,255,.14); --accent: #2997ff; --grad: linear-gradient(100deg, #5ac8fa, #2997ff); color: var(--ink); background: #000; }
+  .contact { --bg: #000; --ink: #f5f5f7; --body: #d2d2d7; --soft: #a1a1a6; --line: rgba(255,255,255,.14); --accent: #2997ff; --grad: linear-gradient(#2997ff, #2997ff); color: var(--ink); background: #000; }
   .contact .btn--main { color: #00182e; }
   .bar__links[class] { background: transparent; }
 }
@@ -398,7 +398,7 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
     --c2: #2997ff; --c3: #2997ff; --grad: linear-gradient(#2997ff, #2997ff);
   }
   .scale { --ink-soft: #a1a1a6; --glow: #f5f5f7; }
-  .hero__face::before { background: radial-gradient(closest-side, rgba(80,170,255,.46), rgba(41,151,255,.16) 45%, rgba(41,151,255,0) 100%); }
+  .hero__face::before { background: radial-gradient(closest-side, rgba(41,151,255,.26), rgba(41,151,255,.09) 45%, rgba(41,151,255,0) 100%); }
   .bar { background: #000; }
   .group { background: var(--card); }
   main > .sec:nth-of-type(odd) .group { background: var(--card); }
@@ -421,9 +421,9 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
 .contact__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .contact__bg svg { position: absolute; right: max(-1rem, calc(50% - 38rem)); top: 50%; transform: translateY(-46%); width: min(46rem, 50vw); height: auto;
   -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 52%); mask-image: linear-gradient(90deg, transparent 18%, #000 52%); }
-.contact__bg .m { fill: none; stroke: rgba(110,170,255,.12); stroke-width: 1; }
-.contact__bg .hi { fill: none; stroke: rgba(235,247,255,.8); stroke-width: 1.5; }
-.contact__bg .t { font: 400 12px/1 var(--mono); fill: rgba(160,200,255,.45); }
+.contact__bg .m { fill: none; stroke: rgba(41,151,255,.14); stroke-width: 1; }
+.contact__bg .hi { fill: none; stroke: rgba(245,245,247,.8); stroke-width: 1.5; }
+.contact__bg .t { font: 400 12px/1 var(--mono); fill: rgba(245,245,247,.42); }
 @media (max-width: 55.99rem) {
   .contact__bg svg { right: -30vw; top: auto; bottom: 1rem; transform: none; width: 112vw; opacity: .5;
     -webkit-mask-image: linear-gradient(0deg, #000 35%, transparent 80%); mask-image: linear-gradient(0deg, #000 35%, transparent 80%); }
@@ -578,4 +578,30 @@ body { font-synthesis: none; text-rendering: optimizeLegibility; }
 @media (max-width: 36rem) {
   .hero__sep { display: none; }
   .hero__loc { display: block; margin-top: .15rem; }
+}
+
+/* ---- Apple-style dark finish: layered surfaces, hairline edges, translucent nav ---- */
+@media not (prefers-color-scheme: light) {
+  /* cards: #1d1d1f on black, with a hairline so the edge reads */
+  .theme, .group { background: #1d1d1f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+}
+/* nav: frosted glass over content, as on apple.com; opaque where backdrop-filter is unsupported */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .bar { background: rgba(0,0,0,.72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  @media (prefers-color-scheme: light) {
+    .bar { background: rgba(255,255,255,.72); }
+  }
+}
+
+/* ---- Text tiers and selection ---- */
+/* third text level for captions and small labels: at least 4.6:1 on black, #161617 and #1d1d1f (Apple's #86868b) */
+:root { --faint: #86868b; }
+.stats dt, .glance dt, .about__body dt, .hero__where, .scale__unit, .pubs small, .group small, .pubs__note, .tag { color: var(--faint); }
+::selection { background: rgba(41,151,255,.4); color: #fff; }
+@media (prefers-color-scheme: light) {
+  :root { --faint: var(--soft); }
+  ::selection { background: rgba(0,113,227,.22); color: inherit; }
+}
+@media print {
+  :root { --faint: #444; }
 }
