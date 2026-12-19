@@ -526,3 +526,26 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
 }
 @keyframes scan { 0%, 55%, 100% { opacity: .42; } 12%, 24% { opacity: 1; } }
 @keyframes ping { 0%, 55%, 100% { stroke-opacity: .4; } 12%, 24% { stroke-opacity: 1; } }
+
+/* Mobile pass: centred portrait, 44px touch targets, legible small labels, matrix clear of the footer */
+.glance dt, .pubs .cite i { font-size: .75rem; }
+@media (max-width: 55.99rem) {
+  .hero__face { justify-self: center; margin-left: 0; width: 8.5rem; }
+  .bar__cta { padding: .75rem 1.1rem !important; }
+  .bar__menu { width: 2.75rem; height: 2.75rem; }
+  .bar__menu span, .bar__menu span::before { left: .7rem; right: .7rem; }
+  .bar__menu span::before { left: 0; right: 0; }
+  .contact__links { gap: .4rem 1.4rem; flex-wrap: wrap; }
+  .contact__links a, .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .links a { min-height: 2.75rem; align-items: center; }
+  .pubs a { display: inline-block; padding: .35rem 0; }
+  .contact__bg svg { bottom: 4rem; }
+}
+@media (max-width: 55.99rem) {
+  .bar__cta { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .bar__name { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .pubs a { padding: .6rem 0; }
+}
+@media (max-width: 55.99rem) {
+  .contact__bg svg { -webkit-mask-image: linear-gradient(0deg, transparent 6%, #000 26%, #000 40%, transparent 80%); mask-image: linear-gradient(0deg, transparent 6%, #000 26%, #000 40%, transparent 80%); }
+}
