@@ -549,3 +549,10 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
 @media (max-width: 55.99rem) {
   .contact__bg svg { -webkit-mask-image: linear-gradient(0deg, transparent 6%, #000 26%, #000 40%, transparent 80%); mask-image: linear-gradient(0deg, transparent 6%, #000 26%, #000 40%, transparent 80%); }
 }
+
+/* Mobile contact: show the whole matrix, uncropped, between the links and the footer; token labels are too small to read at this size, so they are dropped */
+@media (max-width: 55.99rem) {
+  .contact__bg svg { left: -4vw; right: auto; top: auto; bottom: 5.5rem; width: 96vw; opacity: .8; transform: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 24%); mask-image: linear-gradient(180deg, transparent 8%, #000 24%); }
+  .contact__bg svg text { display: none; }
+}
