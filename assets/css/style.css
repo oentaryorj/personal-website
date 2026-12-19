@@ -579,10 +579,10 @@ main b, main dd, main p, .proof, .role { font-size: inherit; }
 
 /* ---- Tiles: every section is a full-bleed tile, 12px of page between them, two alternating shades ---- */
 main > .sec { --t: var(--tile); margin-bottom: 12px; background: var(--t) !important; box-shadow: 0 0 0 100vmax var(--t) !important; clip-path: inset(0 -100vmax) !important; }
-main > .sec:nth-of-type(even) { --t: #0f0f10; }
+main > .sec:nth-of-type(even) { --t: #000; }
 @media (prefers-color-scheme: light) {
   main > .sec { --t: #f5f5f7; }
-  main > .sec:nth-of-type(even) { --t: #fbfbfd; }
+  main > .sec:nth-of-type(even) { --t: #fff; }
 }
 @media print { main > .sec { background: none !important; box-shadow: none !important; clip-path: none !important; margin-bottom: 0; } }
 html { overflow-x: clip; }
