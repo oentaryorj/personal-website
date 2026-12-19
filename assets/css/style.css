@@ -596,3 +596,4 @@ h1, h2, h3, .h2, .sub, .lead { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 .stat, .stats dd, .scale__num, .pubs .cite, .yr, .glance dd { font-variant-numeric: tabular-nums; }
 body { font-synthesis: none; text-rendering: optimizeLegibility; }
+@media (max-width: 36rem) { .hero__sep { display: none; } .hero__loc { display: block; margin-top: .15rem; } }
