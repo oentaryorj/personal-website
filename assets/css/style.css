@@ -556,3 +556,23 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
     -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 24%); mask-image: linear-gradient(180deg, transparent 8%, #000 24%); }
   .contact__bg svg text { display: none; }
 }
+
+/* ---- Type scale: 12 / 14 / 17 / 21 / 28 / 44 / 56+ (was about 20 sizes) ----------------------- */
+:root { --t12: .75rem; --t14: .875rem; --t17: 1.0625rem; --t21: 1.3125rem; --t28: 1.75rem; }
+.yr, .step__n, .hero__where, .glance dt, .pubs .cite i, .foot, .chip span { font-size: var(--t12); }
+small, .bar__links a, .bar__cta, .bar__name, .links small { font-size: var(--t14); }
+main :is(p, dd, li), main li b, .proof, .role { font-size: var(--t17); }
+.pubs a, .pubs .ti, .ledger .what, .ledger em, .what { font-size: var(--t17); }
+.lead, .step h3, .case h3, .group h3, .theme h3, h4, .cases h3, .ind h3 { font-size: var(--t21); }
+.sub, .hero__sub { font-size: var(--t21); line-height: 1.4; }
+.subh, .hero__role { font-size: var(--t28); }
+.hero__role { font-size: clamp(1.25rem, 2.2vw, var(--t28)); }
+.h2 { font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; }
+.h2.h2--xl { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+/* normalise stragglers that carry their own higher-specificity sizes */
+.yr, .step__n, .hero__where, code, .chip span { font-size: var(--t12) !important; }
+main small, main li small, .ledger li, .inds p, .groups li, .themes p, .case p, .markets li, .pubs small { font-size: var(--t14) !important; }
+main b, main dd, main p, .proof, .role { font-size: inherit; }
+.hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
+.stat, .stats dd { font-size: clamp(2.5rem, 4.4vw, 3.5rem); }
+.glance dd, .glance b { font-size: var(--t17) !important; }
