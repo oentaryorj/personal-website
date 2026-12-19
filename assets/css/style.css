@@ -243,7 +243,7 @@ code { font: .9em var(--mono); }
    Type: 600 for headings, 400 for text, tight tracking. Tiles: full-bleed bands that
    alternate #000 and #161617, rounded cards, centred section heads, pill buttons,
    a 48px bar. Black ground and the blue accent stay. */
-:root { --ink: #f5f5f7; --body: #d2d2d7; --soft: #a1a1a6; --line: rgba(255,255,255,.12); --tile: #161617; --card: #1d1d1f; }
+:root { --ink: #f5f5f7; --body: #d2d2d7; --soft: #a1a1a6; --line: rgba(255,255,255,.12); --tile: #1c1c1e; --card: #262629; }
 body { line-height: 1.5; letter-spacing: -.011em; }
 .sec, .scene { border-top: 0; }
 .sec { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
@@ -394,7 +394,7 @@ main > .sec:nth-of-type(odd) { background: var(--tile); box-shadow: 0 0 0 100vma
 @media not (prefers-color-scheme: light) {
   :root {
     --ink: #f5f5f7; --body: #d2d2d7; --soft: #a1a1a6; --line: rgba(255,255,255,.14);
-    --tile: #161617; --card: #1d1d1f;
+    --tile: #1c1c1e; --card: #262629;
     --c2: #2997ff; --c3: #2997ff; --grad: linear-gradient(#2997ff, #2997ff);
   }
   .scale { --ink-soft: #a1a1a6; --glow: #f5f5f7; }
