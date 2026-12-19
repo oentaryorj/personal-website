@@ -596,4 +596,13 @@ h1, h2, h3, .h2, .sub, .lead { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 .stat, .stats dd, .scale__num, .pubs .cite, .yr, .glance dd { font-variant-numeric: tabular-nums; }
 body { font-synthesis: none; text-rendering: optimizeLegibility; }
+
+/* About: labelled rows at body size instead of two large paragraphs */
+.about__body { margin: 0; display: grid; }
+.about__body > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.about__body > div:last-child { border-bottom: 1px solid var(--line); }
+.about__body dt { font: 400 var(--t12)/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.about__body dd { margin: 0; font-size: var(--t17); line-height: 1.6; color: var(--body); max-width: 40rem; }
+.about__body dd b { color: var(--ink); font-weight: 600; }
+@media (max-width: 36rem) { .about__body > div { grid-template-columns: 1fr; gap: .2rem; } }
 @media (max-width: 36rem) { .hero__sep { display: none; } .hero__loc { display: block; margin-top: .15rem; } }
