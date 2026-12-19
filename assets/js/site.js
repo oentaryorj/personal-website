@@ -81,7 +81,7 @@
   function paintNet(u, t) {
     if (!ng || !NW) return;
     const g = ng, tm = (t || 0) / 1000, wide = NW >= 400, cx = NW / 2, cy = NH / 2;
-    const R = wide ? Math.min(NH * .32, (NW / 2 - 90) / 1.15) : Math.min(NH * .36, NW * .3);
+    const R = wide ? Math.min(NH * .32, (NW / 2 - 90) / 1.15) : Math.min(NH * .32, NW / 2 - 74), off = wide ? 22 : 16;
     const V = lightMq.matches ? "0,102,204" : "41,151,255", Wt = lightMq.matches ? "29,29,31" : "245,245,247";
     g.setTransform(nd, 0, 0, nd, 0, 0); g.clearRect(0, 0, NW, NH); g.lineCap = "round";
     const rot = -1.5708 + tm * .04, P = AG.map((_, i) => { const a = rot + i / 6 * TAU; return [cx + Math.cos(a) * R, cy + Math.sin(a) * R, a]; });
@@ -97,14 +97,14 @@
       const f = (tm * .3 + i / 6) % 1, a = P[i], b = P[(i + 1) % 6];
       g.beginPath(); g.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 2, 0, TAU); g.fillStyle = `rgba(${Wt},${pu * .9})`; g.fill();
     }
-    g.font = "400 12px system-ui, -apple-system, 'Helvetica Neue', sans-serif"; g.textBaseline = "middle";
+    g.font = (wide ? "400 12px" : "400 11px") + " system-ui, -apple-system, 'Helvetica Neue', sans-serif"; g.textBaseline = "middle";
     P.forEach((p, i) => {
       const s = ease(clamp((u - .04 - i * .07) / .14)); if (s <= 0) return;
       g.beginPath(); g.arc(p[0], p[1], 14 * s, 0, TAU); g.fillStyle = `rgba(${V},${.14 * s})`; g.fill();
       g.beginPath(); g.arc(p[0], p[1], 3.6 * s, 0, TAU); g.fillStyle = `rgba(${Wt},${s})`; g.fill();
-      if (wide) {
+      {
         const dx = Math.cos(p[2]); g.textAlign = dx > .3 ? "left" : dx < -.3 ? "right" : "center";
-        g.fillStyle = `rgba(${Wt},${.8 * s})`; g.fillText(AG[i], p[0] + dx * 22, p[1] + Math.sin(p[2]) * 22 + (Math.abs(dx) <= .3 ? 0 : 0));
+        g.fillStyle = `rgba(${Wt},${.8 * s})`; g.fillText(AG[i], p[0] + dx * off, p[1] + Math.sin(p[2]) * off);
       }
     });
   }

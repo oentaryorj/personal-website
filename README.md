@@ -12,7 +12,7 @@ Quiet and cinematic: one true-black ground, one blue accent (a blue-to-cyan grad
 
 - Hero: 640 points (canvas 2D, no library) scatter in the dark and settle into a sphere around the portrait as the pinned hero scrolls; the loop runs only while the hero is on screen
 - Approach: a pinned scene of four shots (outlined numeral, big line, proof), advanced by scroll; stacked on short or narrow screens and under reduced motion
-- Five industries: rows whose rules draw in; the dot-matrix market map (`models.js`) with four live DBS markets and Indonesia marked as earlier work
+- Industries: rows whose rules draw in; the dot-matrix market map (`models.js`) with four live DBS markets and Indonesia marked as earlier work
 - About: the text lights up top to bottom as it crosses the reading line
 - Career: a hairline spine fills as you read, with the years as an axis and a node per role; then honours, research, areas of practice and contact
 - A static vignette and fine grain give the grade. Entry reveals are short (0.5s rise and fade). One passive scroll listener (rAF) drives everything; no per-frame work off screen. Honours reduced motion and increased contrast; no horizontal overflow from 320px up. Content shows if the script never runs

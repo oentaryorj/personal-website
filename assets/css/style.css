@@ -220,8 +220,8 @@ code { font: .9em var(--mono); }
 
 /* ------------------------------------------------------------ contact --- */
 .contact { position: relative; min-height: 100svh; display: grid; place-items: center; border-top: 1px solid var(--line); text-align: center; overflow: hidden; margin: 0 calc(50% - 50vw); padding: 6rem var(--pad) 5rem; }
-.contact__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.contact__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .3; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 78%); mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 78%); }
+
+
 .contact__in { position: relative; z-index: 1; display: grid; justify-items: center; }
 .h2--xl { font-size: clamp(3.6rem, 13vw, 11rem); line-height: .95; max-width: none; letter-spacing: -.05em; }
 .contact .sub { max-width: 30rem; }
@@ -422,3 +422,97 @@ main > .sec:nth-of-type(even) { background: var(--tile); box-shadow: 0 0 0 100vm
 .js .stop .body, .js .stop .tag { opacity: .62; }
 .js .stop.on .body, .js .stop.on .tag { opacity: 1; }
 .js .stop .body, .js .stop .tag { opacity: .82; } .js .stop.on .body, .js .stop.on .tag { opacity: 1; }
+
+/* Nav: opaque so text never shows through the bar */
+.bar { background: #000; }
+@media (prefers-color-scheme: light) { .bar { background: #fff; } }
+
+/* Dark theme, Apple-neutral: black base, neutral grey tiles, solid blue accent, glow only behind the portrait */
+@media not (prefers-color-scheme: light) {
+  :root {
+    --ink: #f5f5f7; --body: #d2d2d7; --soft: #a1a1a6; --line: rgba(255,255,255,.14);
+    --tile: #161617; --card: #1d1d1f;
+    --c2: #2997ff; --c3: #2997ff; --grad: linear-gradient(#2997ff, #2997ff);
+  }
+  .scale { --ink-soft: #a1a1a6; --glow: #f5f5f7; }
+  .hero__face::before { background: radial-gradient(closest-side, rgba(80,170,255,.46), rgba(41,151,255,.16) 45%, rgba(41,151,255,0) 100%); }
+  .bar { background: #000; }
+  .case, .scene__net, .figs, .group { background: var(--card); }
+  main > .sec:nth-of-type(even) .case, main > .sec:nth-of-type(even) .group { background: var(--card); }
+}
+.h2 .mute { background: none; color: var(--accent); -webkit-text-fill-color: currentColor; }
+
+/* Approach: steps only, two columns on wide screens */
+.scene__grid { grid-template-columns: 1fr; }
+.steps { padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
+.step:nth-child(2) { border-top: 0; padding-top: 0; }
+@media (max-width: 55.99rem) { .steps { grid-template-columns: 1fr; } .step:nth-child(2) { border-top: 1px solid var(--line); padding-top: 1.35rem; } }
+
+/* Contact: the page's own sentence as a causal attention matrix (the grid every transformer draws).
+   Cells are static SVG; the lower triangle is what a token may look back at. */
+.contact { text-align: left; place-items: center; }
+.contact__in { width: min(100%, calc(74rem - 2 * var(--pad))); margin: 0 auto; justify-items: start; text-align: left; }
+.contact .h2--xl { text-align: left; margin: 0; }
+.contact .sub { margin-inline: 0; max-width: 28rem; text-align: left; }
+.contact .actions, .contact__links { justify-content: flex-start; }
+.contact__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.contact__bg svg { position: absolute; right: max(-1rem, calc(50% - 38rem)); top: 50%; transform: translateY(-46%); width: min(46rem, 50vw); height: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 52%); mask-image: linear-gradient(90deg, transparent 18%, #000 52%); }
+.contact__bg .m { fill: none; stroke: rgba(110,170,255,.12); stroke-width: 1; }
+.contact__bg .hi { fill: none; stroke: rgba(235,247,255,.8); stroke-width: 1.5; }
+.contact__bg .t { font: 400 12px/1 var(--mono); fill: rgba(160,200,255,.45); }
+@media (max-width: 55.99rem) {
+  .contact__bg svg { right: -30vw; top: auto; bottom: 1rem; transform: none; width: 112vw; opacity: .5;
+    -webkit-mask-image: linear-gradient(0deg, #000 35%, transparent 80%); mask-image: linear-gradient(0deg, #000 35%, transparent 80%); }
+  .contact { align-items: start; padding-top: 8rem; }
+  .contact__links a { color: var(--body); }
+}
+
+/* ---- Document layout: the page reads like the head of a CV -------------------------------
+   Left-aligned text, the name as the one big line, facts in plain columns under hairlines.
+   Centring is kept only for the closing contact tile. */
+.sec > .h2, .sec > .sub, .sec > .subh { text-align: left; margin-inline: 0; }
+.sec > .sub { max-width: 40rem; }
+.scene__note { text-align: left; }
+.hero { text-align: left; }
+.hero__in { text-align: left; max-width: 46rem; margin-inline: 0; }
+.hero__where { font: 400 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin-bottom: 1.1rem; }
+.hero h1 { margin: 0 0 .9rem; font: 600 clamp(2.6rem, 6.4vw, 5.6rem)/1 var(--sans); letter-spacing: -.035em; }
+.hero__role { margin: 0 0 1.3rem; font: 500 clamp(1.15rem, 2vw, 1.6rem)/1.3 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+.hero__sub { margin: 0; max-width: 36rem; }
+.hero .actions { justify-content: flex-start; }
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); }
+.glance > div { display: block; padding: 1.3rem 1.6rem 0 0; }
+.glance > div + div { padding-left: 1.6rem; border-left: 1px solid var(--line); }
+.glance dt { font: 400 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin-bottom: .7rem; }
+.glance dd { margin: 0; font-size: .98rem; line-height: 1.5; color: var(--body); }
+.glance b { color: var(--ink); font-weight: 600; }
+@media (min-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); grid-template-rows: auto auto; align-items: center; column-gap: 4rem; row-gap: 3.5rem; padding-top: 7rem; padding-bottom: 3rem; }
+  .hero__in { grid-column: 1; grid-row: 1; margin-top: 0; }
+  .hero__face { grid-column: 2; grid-row: 1; justify-self: end; width: min(100%, 21rem); }
+  .hero__foot { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 55.99rem) {
+  .hero { grid-template-columns: 1fr; padding-top: 5.5rem; row-gap: 1.6rem; }
+  .hero__face { grid-column: 1; grid-row: 1; justify-self: start; width: 7.5rem; }
+  .hero__in { grid-column: 1; grid-row: 2; margin-top: 0; }
+  .hero__foot { grid-column: 1; grid-row: 3; }
+  .glance { grid-template-columns: 1fr; }
+  .glance > div, .glance > div + div { padding: 1rem 0; border-left: 0; border-top: 1px solid var(--line); }
+  .glance > div:first-child { border-top: 0; }
+}
+.hero { justify-items: stretch; }
+.hero__foot { padding: 0; }
+@media (min-width: 56rem) { .hero__face::before { inset: -26%; } }
+@media (min-width: 56rem) { .hero__face { margin-right: 10px; } }
+.hero__face::before { inset: -26%; }
+@media (max-width: 55.99rem) { .hero { padding-top: 6.5rem; } .hero__face { margin-left: 8px; } }
+
+/* publications: citation count column */
+.pubs li { grid-template-columns: 5rem 1fr auto; }
+@media (max-width: 36rem) { .pubs li { grid-template-columns: 1fr auto; } .pubs .yr { grid-column: 1 / -1; } .pubs .cite { grid-row: 2; grid-column: 2; } }
+.pubs .cite { font: 600 1.05rem/1 var(--mono); color: var(--ink); text-align: right; white-space: nowrap; align-self: center; }
+.pubs .cite i { display: block; max-width: 7.5rem; line-height: 1.35; margin-top: .3rem; font: 400 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.pubs .ti { font-size: 1.12rem; line-height: 1.4; color: var(--ink); }
+.pubs__note { margin: 1rem 0 0; font-size: .85rem; color: var(--soft); }
