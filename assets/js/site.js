@@ -176,5 +176,8 @@
     bar.querySelectorAll(".bar__links a").forEach(a => a.addEventListener("click", () => set(false)));
     addEventListener("keydown", e => { if (e.key === "Escape" && bar.classList.contains("open")) { set(false); menu.focus(); } });
   }
+  /* contact matrix scan runs only while the section is on screen */
+  const ct = document.getElementById("contact");
+  if (ct && "IntersectionObserver" in window) new IntersectionObserver(([e]) => ct.classList.toggle("live", e.isIntersecting)).observe(ct);
   const y = $("year"); if (y) y.textContent = new Date().getFullYear();
 })();

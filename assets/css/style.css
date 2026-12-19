@@ -516,3 +516,13 @@ main > .sec:nth-of-type(even) { background: var(--tile); box-shadow: 0 0 0 100vm
 .pubs .cite i { display: block; max-width: 7.5rem; line-height: 1.35; margin-top: .3rem; font: 400 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
 .pubs .ti { font-size: 1.12rem; line-height: 1.4; color: var(--ink); }
 .pubs__note { margin: 1rem 0 0; font-size: .85rem; color: var(--soft); }
+
+/* Contact: the matrix reads itself. A soft scan walks down the rows, one token at a time,
+   like a decoding pass. Opacity only (compositor), paused off-screen, off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact__bg .r { animation: scan 9s ease-in-out infinite; animation-delay: calc(var(--i) * .28s); animation-play-state: paused; }
+  .contact.live .contact__bg .r { animation-play-state: running; }
+  .contact__bg .hi { animation: ping 9s ease-in-out infinite; animation-delay: inherit; }
+}
+@keyframes scan { 0%, 55%, 100% { opacity: .42; } 12%, 24% { opacity: 1; } }
+@keyframes ping { 0%, 55%, 100% { stroke-opacity: .4; } 12%, 24% { stroke-opacity: 1; } }
