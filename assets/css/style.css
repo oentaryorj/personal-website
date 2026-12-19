@@ -576,3 +576,13 @@ main b, main dd, main p, .proof, .role { font-size: inherit; }
 .hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
 .stat, .stats dd { font-size: clamp(2.5rem, 4.4vw, 3.5rem); }
 .glance dd, .glance b { font-size: var(--t17) !important; }
+
+/* ---- Tiles: every section is a tile, 12px of page between them, two alternating shades ---- */
+main > .sec { margin-bottom: 12px; box-shadow: none !important; clip-path: none !important; background: var(--tile) !important; }
+main > .sec:nth-of-type(even) { background: #0f0f10 !important; }
+main > .sec:last-of-type { margin-bottom: 12px; }
+@media (prefers-color-scheme: light) {
+  main > .sec { background: #f5f5f7 !important; }
+  main > .sec:nth-of-type(even) { background: #fbfbfd !important; }
+}
+@media print { main > .sec { background: none !important; margin-bottom: 0; } }

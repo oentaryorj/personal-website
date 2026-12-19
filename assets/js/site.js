@@ -7,7 +7,7 @@
   "use strict";
   const root = document.documentElement, $ = id => document.getElementById(id);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const rail = $("chapters"), stops = [...document.querySelectorAll(".stop")];
+  const rails = [...document.querySelectorAll(".chapters")];
   const wrap = $("heroWrap"), cv = $("field"), face = document.querySelector(".hero__face");
   let queued = false, p = still ? 1 : 0, pPrev = 0;
 
@@ -129,18 +129,18 @@
     queued = false;
     const vh = innerHeight;
     const sr = scene && scene.getBoundingClientRect();
-    const rr = rail && rail.getBoundingClientRect();
-    const tops = rr ? stops.map(s => s.getBoundingClientRect().top) : null;
+    const rrs = rails.map(r => [r, r.getBoundingClientRect(), [...r.querySelectorAll(".stop")]]);
     const lr = lits.map(l => l.getBoundingClientRect());
     if (sr) {
       nVis = sr.bottom > 0 && sr.top < vh * .6;
       if (nVis) { if (still) { nU = 1; paintNet(1, 0); } else nKick(); }
     }
-    if (rr && rr.bottom > -vh && rr.top < vh * 2) {
+    rrs.forEach(([rail, rr, stops]) => {
+      if (rr.bottom < -vh || rr.top > vh * 2) return;
       const line = vh * .6;
       rail.style.setProperty("--p", clamp((line - rr.top - 40) / (rr.height - 80)).toFixed(3));
-      stops.forEach((s, i) => s.classList.toggle("on", tops[i] < line));
-    }
+      stops.forEach(s => s.classList.toggle("on", s.getBoundingClientRect().top < line));
+    });
     lits.forEach((l, i) => {
       const r = lr[i]; if (r.bottom < -vh || r.top > vh * 2) return;
       const w = +clamp((vh * .88 - r.top) / (r.height + vh * .3)).toFixed(2);
