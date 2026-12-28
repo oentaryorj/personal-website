@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oentaryorj.github.io/personal-website/sitemap.xml
